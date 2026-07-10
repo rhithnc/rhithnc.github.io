@@ -1,7 +1,3 @@
-# Rohith Thiruvalluru — Portfolio
-
-Static site, ready for GitHub Pages. Everything is self-contained in this folder.
-
 ## Files
 - `index.html` — the site
 - `support.js`, `image-slot.js` — runtime (must stay next to index.html)
