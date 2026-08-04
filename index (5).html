@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Rohith Thiruvalluru</title>
+<meta name="description" content="Rohith Thiruvalluru — Senior AI/ML Engineer building production healthcare AI, MLOps, and clinical research.">
+<meta property="og:title" content="Rohith Thiruvalluru">
+<meta property="og:description" content="Production healthcare AI, MLOps, and clinical research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { background: #fbfbfa; }
+  ::selection { background: #d7efd8; color: #14210f; }
+  a { color: inherit; text-decoration: none; }
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: #fbfbfa; }
+  ::-webkit-scrollbar-thumb { background: #e2e1dd; border-radius: 6px; border: 2px solid #fbfbfa; }
+  @keyframes cg-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes cg-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+</style>
+</helmet>
+<div id="cg-root" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;">
+
+  <!-- NAV -->
+  <header style="position: sticky; top: 0; z-index: 50; padding-bottom: 20px;">
+    <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(to bottom, #fbfbfa 0%, #fbfbfa 72%, rgba(251,251,250,0)); pointer-events: none;"></div>
+    <div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 16px 28px 0;">
+    <div style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(251,251,250,0.82); border: 1px solid rgba(0,0,0,0.07); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+      <nav style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+        <button onclick="{{ setAll }}" style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 600; font-size: 15.5px; padding: 7px 12px; border: none; background: none; border-radius: 9px; color: #1c1c1a; cursor: pointer; transition: background .2s ease;" style-hover="background:rgba(0,0,0,0.05)">Rohith</button>
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+          <button data-navcat="{{ n.label }}" onclick="{{ n.onClick }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; color: {{ n.color }}; background: {{ n.bg }}; padding: 7px 11px; border: none; border-radius: 9px; cursor: pointer; transition: color .2s ease, background .2s ease;">{{ n.label }}</button>
+        </sc-for>
+      </nav>
+      <nav style="display: flex; align-items: center; gap: 4px;">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
+          <a href="{{ s.href }}" target="_blank" aria-label="{{ s.label }}" title="{{ s.label }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; color: #6f6f68; padding: 7px 11px; border-radius: 9px; transition: color .2s ease, background .2s ease;" style-hover="color:#1c1c1a;background:rgba(0,0,0,0.05)">{{ s.label }}</a>
+        </sc-for>
+      </nav>
+    </div>
+    </div>
+  </header>
+
+  <main id="top" style="max-width: 1120px; margin: 0 auto; padding: 0 28px 40px;">
+
+    <!-- HERO + numbers (home only) -->
+    <sc-if value="{{ showHero }}" hint-placeholder-val="{{ true }}">
+    <section style="padding: 60px 0 12px;">
+      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(54px, 8vw, 88px); line-height: 1; letter-spacing: -0.03em; color: #1c1c1a;">rohith.</h1>
+    </section>
+    <section style="padding: 20px 0 48px; display: flex; gap: clamp(36px, 6vw, 80px); align-items: flex-start; flex-wrap: wrap;">
+      <div style="flex: 1 1 440px; max-width: 640px;">
+        <p style="opacity: 0; animation: cg-rise .7s cubic-bezier(.2,.7,.2,1) .05s forwards; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(22px, 3vw, 30px); line-height: 1.42; letter-spacing: -0.01em; color: #22221f;">
+          Hey there, I'm Rohith <span style="font-family: 'Hanken Grotesk', sans-serif;">👋</span> I build <a href="https://www.linkedin.com/in/rhithnc/" target="_blank" style="text-decoration: underline; text-decoration-color: #d9d9d3; text-decoration-thickness: 2px; text-underline-offset: 4px;" style-hover="text-decoration-color:#1c1c1a">production healthcare AI</a>, and I'm currently a Senior AI/ML Engineer at <a href="https://www.nychealthandhospitals.org/" target="_blank" style="text-decoration: underline; text-decoration-color: #d9d9d3; text-decoration-thickness: 2px; text-underline-offset: 4px;" style-hover="text-decoration-color:#1c1c1a">NYC Health + Hospitals</a>, where I lead the AI/ML systems and data platform that keep clinical AI safe, reliable, and useful across hospitals and health centers.
+        </p>
+        <p style="opacity: 0; animation: cg-rise .7s cubic-bezier(.2,.7,.2,1) .16s forwards; margin-top: 20px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(17px, 2.1vw, 20px); line-height: 1.55; color: #57574f;">
+          I like turning messy clinical data into <a href="https://achieve.snowflake.com/profile/rhithnc/wallet" target="_blank" style="text-decoration: underline; text-decoration-color: #d9d9d3; text-decoration-thickness: 1.5px; text-underline-offset: 3px;" style-hover="text-decoration-color:#1c1c1a">Snowflake platforms</a>, generative-AI assistants, and MLOps that hospitals actually run on. In between, I've published <a href="https://orcid.org/0000-0002-9229-8574" target="_blank" style="text-decoration: underline; text-decoration-color: #d9d9d3; text-decoration-thickness: 1.5px; text-underline-offset: 3px;" style-hover="text-decoration-color:#1c1c1a">research</a> in psychiatric epidemiology and clinical NLP/ML with folks at Weill Cornell, Columbia, and UCLA.
+        </p>
+      </div>
+      <aside style="flex: 0 1 300px; min-width: 240px;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 4px;">By the numbers</div>
+        <sc-for list="{{ impact }}" as="m" hint-placeholder-count="3">
+          <div data-card="" style="opacity: 0; border-top: 1px solid rgba(0,0,0,0.08); padding: 20px 0; display: flex; align-items: baseline; gap: 16px;">
+            <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 46px; line-height: 0.9; letter-spacing: -0.03em; color: #1c1c1a; min-width: 76px;">{{ m.value }}</div>
+            <div style="flex: 1; font-size: 14px; line-height: 1.45; color: #57574f;">{{ m.label }}</div>
+          </div>
+        </sc-for>
+      </aside>
+    </section>
+    </sc-if>
+
+    <!-- PAGE HEADER (per tab) -->
+    <sc-if value="{{ pageTitle }}" hint-placeholder-val="{{ true }}">
+    <section style="padding: 60px 0 40px; max-width: 720px;">
+      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(54px, 8vw, 88px); line-height: 1; letter-spacing: -0.03em; color: #1c1c1a;">{{ pageTitle }}</h1>
+      <p style="margin-top: 24px; font-size: 16.5px; line-height: 1.6; color: #8a8a80; max-width: 620px;">{{ pageDesc }}</p>
+    </section>
+    </sc-if>
+
+    <!-- HOME: selected work -->
+    <sc-if value="{{ showHero }}" hint-placeholder-val="{{ true }}">
+    <section style="padding: 8px 0 20px; max-width: 860px;">
+      <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 4px;">Selected work</div>
+      <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="4">
+        <a data-card="" href="{{ h.href }}" target="{{ h.target }}" style="opacity: 0; text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; border-top: 1px solid rgba(0,0,0,0.08); padding: 24px 0; transition: background .25s ease;" style-hover="background:rgba(0,0,0,0.015)">
+          <span style="font-size: 13px; font-weight: 600; color: #8a8a80; min-width: 128px;">{{ h.meta }}</span>
+          <span style="flex: 1; min-width: 260px; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.32; letter-spacing: -0.01em; color: #1c1c1a;">{{ h.title }}</span>
+          <span style="font-size: 13px; color: #b0b0a6;">{{ h.tag }}</span>
+        </a>
+      </sc-for>
+    </section>
+    </sc-if>
+
+    <!-- EXPERIENCE tab -->
+    <sc-if value="{{ showExperience }}" hint-placeholder-val="{{ true }}">
+    <section style="padding: 4px 0 8px;">
+      <div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 16px;">Collaborators &amp; research networks</div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+          <sc-for list="{{ collaborators }}" as="col" hint-placeholder-count="3">
+            <div data-card="" style="opacity: 0; display: flex; align-items: center; gap: 13px; padding: 12px 18px 12px 12px; border: 1px dashed rgba(0,0,0,0.16); border-radius: 14px; background: #f6f7f5;">
+              <span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 9px; overflow: hidden; position: relative; background: #fff; border: 1px solid rgba(0,0,0,0.06);">
+                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ col.logoId }}" src="{{ col.logoSrc }}" shape="rect" placeholder="Logo" hint-size="100%,100%"></x-import>
+              </span>
+              <div style="min-width: 0;">
+                <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 17px; line-height: 1.2; color: #1c1c1a;">{{ col.name }}</div>
+                <div style="font-size: 12.5px; color: #8a8a80; margin-top: 3px;">{{ col.role }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(0,0,0,0.08);">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 16px;">Experience</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px;">
+          <sc-for list="{{ experience }}" as="job" hint-placeholder-count="5">
+            <div data-card="" style="opacity: 0; position: relative; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; background: #fff; box-shadow: 0 1px 1px rgba(17,17,14,0.03), 0 2px 4px rgba(17,17,14,0.04), 0 6px 16px rgba(17,17,14,0.05); padding: 17px 19px 20px;">
+              <div style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500;">
+                <span style="color: #4faf52; font-weight: 600;">Experience</span>
+                <span style="color: #c4c4bc;">·</span>
+                <span style="color: #8a8a80;">{{ job.company }}</span>
+                <span style="margin-left: auto; font-family: 'Newsreader', serif; font-size: 15px; color: #d5d5cc;">{{ job.no }}</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 9px; margin-top: 15px;">
+                <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #b0b0a6;">{{ job.dates }}</span>
+                <sc-if value="{{ job.current }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2f7d34; background: #dff0df; padding: 3px 7px; border-radius: 6px;">Now</span>
+                </sc-if>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 12px; margin-top: 10px;">
+                <span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 9px; overflow: hidden; position: relative; background: #fff; border: 1px solid rgba(0,0,0,0.06);">
+                  <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ job.slotId }}" src="{{ job.logoSrc }}" shape="rect" placeholder="Logo" hint-size="100%,100%"></x-import>
+                </span>
+                <div style="min-width: 0; flex: 1;">
+                  <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; line-height: 1.24; letter-spacing: -0.015em; color: #1c1c1a;">{{ job.title }}</h3>
+                  <div style="font-size: 14px; color: #8a8a80; margin-top: 6px;">{{ job.location }}</div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- CARD GRID -->
+    <section style="column-width: 320px; column-gap: 22px;">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="14">
+        <div data-card="" style="opacity: 0; break-inside: avoid; margin-bottom: 22px;">
+          <a href="{{ c.href }}" target="{{ c.target }}" style="display: block; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; background: {{ c.bg }}; overflow: hidden; box-shadow: 0 1px 1px rgba(17,17,14,0.03), 0 2px 4px rgba(17,17,14,0.04), 0 6px 16px rgba(17,17,14,0.05); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.10);border-color:rgba(0,0,0,0.12)">
+            <!-- header row -->
+            <div style="display: flex; align-items: center; gap: 7px; padding: 15px 17px 0; font-size: 13px; font-weight: 500;">
+              <span style="color: {{ c.catColor }}; font-weight: 600;">{{ c.cat }}</span>
+              <span style="color: #c4c4bc;">·</span>
+              <span style="color: #8a8a80;">{{ c.item }}</span>
+              <sc-if value="{{ c.external }}" hint-placeholder-val="{{ true }}">
+                <span data-arrow="" style="margin-left: auto; color: #b8b8ae; display: inline-flex; transition: transform .25s ease, color .25s ease;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+                </span>
+              </sc-if>
+            </div>
+
+            <!-- portrait / photo slot -->
+            <sc-if value="{{ c.isPhoto }}" hint-placeholder-val="{{ true }}">
+              <div style="margin: 13px 17px 0; border-radius: 12px; overflow: hidden; height: {{ c.photoH }}; position: relative; background: #f2f2ee;">
+                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ c.slotId }}" src="{{ c.photoSrc }}" shape="rect" placeholder="{{ c.slotPh }}" hint-size="100%,100%"></x-import>
+              </div>
+            </sc-if>
+
+            <!-- big stat -->
+            <sc-if value="{{ c.isStat }}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 18px 17px 20px;">
+                <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 52px; line-height: 1; letter-spacing: -0.02em; color: #22221f;">{{ c.statValue }}</div>
+                <div style="font-size: 14.5px; color: #6a6a62; margin-top: 10px; line-height: 1.5;">{{ c.statLabel }}</div>
+              </div>
+            </sc-if>
+
+            <!-- text body -->
+            <sc-if value="{{ c.hasText }}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 14px 17px 17px;">
+                <div style="display: flex; align-items: flex-start; gap: 13px;">
+                  <sc-if value="{{ c.hasLogo }}" hint-placeholder-val="{{ true }}">
+                    <span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 11px; overflow: hidden; position: relative; background: #f2f2ee; border: 1px solid rgba(0,0,0,0.06);">
+                      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ c.logoId }}" src="{{ c.logoSrc }}" shape="rect" placeholder="Logo" hint-size="100%,100%"></x-import>
+                    </span>
+                  </sc-if>
+                  <div style="min-width: 0; flex: 1;">
+                    <sc-if value="{{ c.label }}" hint-placeholder-val="{{ true }}">
+                      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: {{ c.labelColor }}; margin-bottom: 7px;">{{ c.label }}</div>
+                    </sc-if>
+                    <sc-if value="{{ c.title }}" hint-placeholder-val="{{ true }}">
+                      <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; line-height: 1.28; letter-spacing: -0.01em; color: #1c1c1a;">{{ c.title }}</h3>
+                    </sc-if>
+                    <sc-if value="{{ c.sub }}" hint-placeholder-val="{{ true }}">
+                      <div style="font-size: 14px; color: #8a8a80; margin-top: 5px;">{{ c.sub }}</div>
+                    </sc-if>
+                  </div>
+                </div>
+                <sc-if value="{{ c.body }}" hint-placeholder-val="{{ true }}">
+                  <p style="font-size: 14.5px; color: #6a6a62; margin-top: 11px; line-height: 1.55;">{{ c.body }}</p>
+                </sc-if>
+                <sc-if value="{{ c.hasChips }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px;">
+                    <sc-for list="{{ c.chips }}" as="chip" hint-placeholder-count="6">
+                      <span style="font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: {{ chip.fg }}; padding: 2px 6px; border-radius: 4px; background: {{ chip.bg }}; border: 1px solid {{ chip.bd }}; box-shadow: 0 1px 1.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);">{{ chip.label }}</span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </a>
+        </div>
+      </sc-for>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="text-align: center; padding: 70px 0 40px;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; color: #9a9a90; font-size: 14.5px;">
+        Built &amp; maintained by Rohith Thiruvalluru
+      </div>
+    </footer>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;}}">
+class Component extends DCLogic {
+  state = { filter: 'All' };
+
+  componentDidMount() {
+    const icons = {
+      linkedin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7.5 0H12v2.2h.07c.63-1.2 2.17-2.47 4.47-2.47C21.4 7.73 22 10.87 22 14.4V24h-5v-8.5c0-2.03-.04-4.63-2.82-4.63-2.82 0-3.25 2.2-3.25 4.48V24h-5V8z"/></svg>',
+      github: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.56 22.29 24 17.8 24 12.5 24 5.87 18.63.5 12 .5z"/></svg>',
+      orcid: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zM7.37 18.16H5.62V7.98h1.75v10.18zM6.5 6.8a1.02 1.02 0 1 1 0-2.04 1.02 1.02 0 0 1 0 2.04zm11.9 11.36h-3.4V7.98h3.26c3.1 0 4.46 2.22 4.46 5.09 0 3.12-1.95 5.09-4.32 5.09zm-.14-8.62h-1.5v7.06h1.53c2.17 0 3.16-1.44 3.16-3.53 0-1.92-.9-3.53-3.19-3.53z"/></svg>',
+      cv: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>'
+    };
+    const paint = () => {
+      const GREEN = '#4faf52';
+      const f = this.state.filter;
+      document.querySelectorAll('[data-navcat]').forEach(function (btn) {
+        const on = btn.getAttribute('data-navcat') === f;
+        btn.style.background = on ? GREEN : 'transparent';
+        btn.style.color = on ? '#ffffff' : '#6f6f68';
+      });
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        const k = el.getAttribute('data-icon');
+        if (icons[k] && !el.firstChild) el.innerHTML = icons[k];
+      });
+      document.querySelectorAll('[data-card] a').forEach(function (card) {
+        if (card._wired) return;
+        card._wired = true;
+        const arrow = card.querySelector('[data-arrow]');
+        card.addEventListener('mouseenter', function () {
+          if (arrow) { arrow.style.transform = 'translate(2px,-2px)'; arrow.style.color = '#4faf52'; }
+        });
+        card.addEventListener('mouseleave', function () {
+          if (arrow) { arrow.style.transform = 'translate(0,0)'; arrow.style.color = '#b8b8ae'; }
+        });
+      });
+    };
+    paint();
+    this._paint = paint;
+    this._lastFilter = this.state.filter;
+    this._reveal();
+  }
+
+  componentDidUpdate() {
+    if (this._paint) this._paint();
+    if (this._lastFilter !== this.state.filter) {
+      this._lastFilter = this.state.filter;
+      this._animateIn();
+    } else {
+      this._reveal();
+    }
+  }
+
+  _animateIn() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this._io) this._io.disconnect();
+    clearTimeout(this._t);
+    const cards = Array.from(document.querySelectorAll('[data-card]'));
+    if (reduce) { cards.forEach(function (c) { c.style.opacity = '1'; c.style.transform = 'none'; c._revealed = true; }); return; }
+    cards.forEach(function (c) {
+      c._revealed = true;
+      c.style.transition = 'none';
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(26px)';
+    });
+    void document.body.offsetHeight;
+    cards.forEach(function (c, i) {
+      const d = Math.min(i * 55, 500);
+      c.style.transition = 'opacity .6s cubic-bezier(.2,.7,.2,1) ' + d + 'ms, transform .6s cubic-bezier(.2,.7,.2,1) ' + d + 'ms';
+      c.style.opacity = '1';
+      c.style.transform = 'translateY(0)';
+    });
+  }
+
+  _reveal() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = Array.from(document.querySelectorAll('[data-card]'));
+    if (reduce) { cards.forEach(function (c) { c.style.opacity = '1'; }); return; }
+    if (this._io) this._io.disconnect();
+    cards.forEach(function (c) {
+      if (c._revealed) { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; return; }
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(24px)';
+      c.style.transition = 'opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1)';
+    });
+    this._io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target._revealed = true;
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+    cards.forEach((c) => this._io.observe(c));
+    clearTimeout(this._t);
+    this._t = setTimeout(function () { cards.forEach(function (c) { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }); }, 2600);
+  }
+
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); if (this._io) this._io.disconnect(); }
+
+  renderVals() {
+    const GREEN = '#4faf52';
+    const cats = ['Experience', 'Research', 'Skills', 'Certifications'];
+    const filter = this.state.filter;
+
+    // Brand-colored monogram placeholders (drop-in for real logos)
+    const mono = function (text, bg, fg, size) {
+      const fs = size || 42;
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<rect width="100" height="100" fill="' + bg + '"/>' +
+        '<text x="50" y="50" dy="0.35em" text-anchor="middle" fill="' + fg + '" ' +
+        'font-family="Georgia,\'Times New Roman\',serif" font-weight="600" font-size="' + fs + '" letter-spacing="-1">' + text + '</text></svg>';
+      return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    };
+    const LOGOS = {
+      'logo-hh': 'assets/logos/hh.png',
+      'logo-wcm': 'assets/logos/cornell.png',
+      'logo-iu': 'assets/logos/indiana.png',
+      'logo-columbia': 'assets/logos/columbia.png',
+      'logo-ucla': 'assets/logos/ucla.png',
+      'logo-wright': 'assets/logos/wright.png',
+      'logo-jama': 'assets/logos/jama.png',
+      'logo-cornell': 'assets/logos/cornell.png',
+      'logo-snowflake': 'assets/logos/snowflake.png',
+      'logo-microsoft': 'assets/logos/microsoft.png',
+      'logo-gcp': 'assets/logos/gcp.png',
+      'logo-aapc': 'assets/logos/aapc.png',
+      'logo-anthropic': 'assets/logos/anthropic.png'
+    };
+    const PORTRAIT = 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#4faf52"/><stop offset="1" stop-color="#2f7d47"/></linearGradient></defs>' +
+      '<rect width="400" height="400" fill="url(#g)"/>' +
+      '<text x="200" y="205" dy="0.35em" text-anchor="middle" fill="#ffffff" fill-opacity="0.92" ' +
+      'font-family="Georgia,serif" font-weight="500" font-size="150" letter-spacing="-4">RT</text>' +
+      '<text x="200" y="325" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" ' +
+      'font-family="Georgia,serif" font-size="22" letter-spacing="1">Drop a portrait</text></svg>');
+
+    const raw = [
+      // ---- experience ----
+      { filterCat: 'Experience', cat: 'Experience', item: 'NYC Health + Hospitals', hasLogo: true, logoId: 'logo-hh', label: 'Jun 2025 — Present', title: 'Senior AI/ML Engineer', body: 'Built the enterprise Snowflake platform unifying clinical, operational & financial data across 11 hospitals and 70+ health centers, and shipped generative-AI systems on Snowflake Cortex under a HIPAA-compliant governance framework.' },
+      { filterCat: 'Experience', cat: 'Experience', item: 'Weill Cornell Medicine', hasLogo: true, logoId: 'logo-wcm', label: '2019 — 2025', title: 'Senior Health Informatics Analyst', body: 'Led research analytics on depression & the social determinants of health — Python/R models and Tableau/Power BI dashboards on secure AWS infrastructure — and re-architected the department\u2019s data foundation.' },
+      { filterCat: 'Experience', cat: 'Experience', item: 'Indiana University', hasLogo: true, logoId: 'logo-iu', label: '2016 — 2018', title: 'Clinical Data Scientist', body: 'Built ML, predictive, and NLP models in Python, R, SQL & SAS across complex clinical data, with validated pipelines harmonizing structured and unstructured sources.' },
+
+      // ---- institutions / collaborators (logo placeholders) ----
+      { filterCat: 'Experience', cat: 'Collaborators', item: 'Research network', hasLogo: true, logoId: 'logo-columbia', label: 'Ivy League', title: 'Columbia University', sub: 'Psychiatric epidemiology collaborator' },
+      { filterCat: 'Experience', cat: 'Collaborators', item: 'Research network', hasLogo: true, logoId: 'logo-ucla', label: 'Research', title: 'UCLA', sub: 'Clinical ML collaborator' },
+
+      // ---- stats ----
+      { filterCat: 'Experience', cat: 'Impact', item: 'By the numbers', isStat: true, statValue: '9+', statLabel: 'Years building healthcare AI, ML & informatics' },
+      { filterCat: 'Experience', cat: 'Impact', item: 'By the numbers', isStat: true, statValue: '11', statLabel: 'Hospitals unified on one Snowflake platform' },
+      { filterCat: 'Experience', cat: 'Impact', item: 'By the numbers', isStat: true, statValue: '70+', statLabel: 'Health centers connected across NYC' },
+      { filterCat: 'Experience', cat: 'Impact', item: 'By the numbers', isStat: true, statValue: '4', statLabel: 'Ivy League university health systems collaborated with over the years' },
+      { filterCat: 'Experience', cat: 'Impact', item: 'By the numbers', isStat: true, statValue: '6x', statLabel: 'Cloud, ML & AI certified' },
+      { filterCat: 'Research', cat: 'Impact', item: 'Google Scholar', isStat: true, statValue: '88', statLabel: 'Citations across peer-reviewed work (Google Scholar)' },
+      { filterCat: 'Research', cat: 'Impact', item: 'Publications', isStat: true, statValue: '15', statLabel: 'Publications, abstracts & preprints' },
+
+      // ---- research ----
+      { filterCat: 'Research', cat: 'Research', item: 'Medical Care', href: 'https://scholar.google.com/citations?user=', external: true, label: '2021 · Medical Care', title: 'Using machine learning to differentiate risk of suicide attempt & self-harm after general medical hospitalization of women with mental illness', sub: 'Edgcomb, Thiruvalluru, Pathak, Brooks III · Cited by 37' },
+      { filterCat: 'Research', cat: 'Research', item: 'Psychiatric Research & Clinical Practice', href: 'https://scholar.google.com/citations?user=', external: true, label: '2022 · Psychiatric Research & Clinical Practice', title: 'Mental health–related emergency department visits among children during the early COVID-19 pandemic', sub: 'Edgcomb, Benson, Tseng, Thiruvalluru, Pathak, Bussing, et al. · Cited by 15' },
+      { filterCat: 'Research', cat: 'Research', item: 'Translational Psychiatry', href: 'https://scholar.google.com/citations?user=', external: true, label: '2022 · Translational Psychiatry', title: 'Trends in psychiatric diagnoses by COVID-19 infection & hospitalization among patients with and without recent psychiatric diagnoses in NYC', sub: 'Xiao, Sharma, Thiruvalluru, Gimbrone, Weissman, et al. · Cited by 13' },
+      { filterCat: 'Research', cat: 'Research', item: 'J. Psychiatric Research', href: 'https://scholar.google.com/citations?user=', external: true, label: '2023 · Journal of Psychiatric Research', title: 'Risk of suicide attempts & self-harm after 1.4M general medical hospitalizations of men with mental illness', sub: 'Thiruvalluru, Edgcomb, Brooks III, Pathak · Cited by 9' },
+      { filterCat: 'Research', cat: 'Research', item: 'AMIA Summits', href: 'https://scholar.google.com/citations?user=', external: true, label: '2021 · AMIA Summits on Translational Science', title: 'Comparing suicide-risk insights derived from clinical and social-media data', sub: 'Thiruvalluru, Gaur, Thirunarayan, Sheth, Pathak · Cited by 7' },
+      { filterCat: 'Research', cat: 'Research', item: 'JAMA Network Open', href: 'https://scholar.google.com/citations?user=', external: true, label: '2025 · JAMA Network Open', title: 'Schizophrenia, Bipolar, or Major Depressive Disorder and Postacute Sequelae of COVID-19', sub: 'Vekaria, Thiruvalluru, Verzani, Abedian, Olfson, Patra, et al. · Cited by 4' },
+      { filterCat: 'Research', cat: 'Research', item: 'medRxiv', href: 'https://scholar.google.com/citations?user=', external: true, label: '2023 · medRxiv (preprint)', title: 'Trends in healthcare service disruptions & associations with COVID-19 outcomes among patients with SMI vs. non-SMI', sub: 'Thiruvalluru, Sharma, Olfson, Keyes, Weissman, et al. · Cited by 2' },
+      { filterCat: 'Research', cat: 'Research', item: 'JAACAP', href: 'https://scholar.google.com/citations?user=', external: true, label: '2021 · J. Am. Acad. Child & Adolescent Psychiatry', title: 'Clinical & demographic variation in children\u2019s mental health–related emergency department visits during the COVID-19 pandemic', sub: 'Edgcomb, Benson, Bussing, Thiruvalluru, Pathak, Zima · Cited by 1' },
+      { filterCat: 'Research', cat: 'Research', item: 'AcademyHealth ARM', href: 'https://scholar.google.com/citations?user=', external: true, label: '2025 · AcademyHealth Annual Research Meeting', title: 'Association between serious mental illness and development of PASC: evidence from the RECOVER PCORnet EHR initiative', sub: 'Vekaria, Thiruvalluru, Verzani, Abedian, Patra, Olfson, et al.' },
+      { filterCat: 'Research', cat: 'Research', item: 'medRxiv', href: 'https://scholar.google.com/citations?user=', external: true, label: '2024 · medRxiv (preprint)', title: 'Evaluating gaps in mental & non-mental services utilization for individuals with and without a severe mental illness across NYC during COVID-19', sub: 'Thiruvalluru, Olfson, Keyes, Weissman, Pathak, Xiao' },
+      { filterCat: 'Research', cat: 'Research', item: 'AcademyHealth ARM', href: 'https://scholar.google.com/citations?user=', external: true, label: '2024 · AcademyHealth Annual Research Meeting', title: 'Healthcare services utilization among individuals with and without severe mental illness during the COVID-19 pandemic in NYC', sub: 'Thiruvalluru, Sharma, Vekaria, Olfson, Pathak, Xiao' },
+      { filterCat: 'Research', cat: 'Research', item: 'Indian J. Psychiatry', href: 'https://scholar.google.com/citations?user=', external: true, label: '2024 · Indian Journal of Psychiatry', title: 'Differential changes in outpatient mental health service utilization among individuals with and without severe mental illness since COVID-19', sub: 'Thiruvalluru, Sharma, Olfson, Pathak, Xiao' },
+      { filterCat: 'Research', cat: 'Research', item: 'AACAP Annual Meeting', href: 'https://scholar.google.com/citations?user=', external: true, label: '2023 · AACAP 70th Annual Meeting', title: 'Trends in psychiatric diagnoses by COVID-19 infection & hospitalization among youth with and without recent psychiatric diagnoses in NYC', sub: 'Xiao, Sharma, Thiruvalluru, Gimbrone, Weissman, Keyes, et al.' },
+      { filterCat: 'Research', cat: 'Research', item: 'JAACAP', href: 'https://scholar.google.com/citations?user=', external: true, label: '2023 · J. Am. Acad. Child & Adolescent Psychiatry', title: 'Trends in psychiatric diagnoses by COVID-19 among youth with and without recent psychiatric diagnoses in NYC (abstract)', sub: 'Xiao, Sharma, Thiruvalluru, et al.' },
+      { filterCat: 'Research', cat: 'Research', item: 'Preprint', href: 'https://scholar.google.com/citations?user=', external: true, label: '2022 · Preprint', title: 'Trends in psychiatric disorders by COVID-19 infection & hospitalization in 62 counties in NYC from March 2020 to August 2021', sub: 'Xiao, Sharma, Thiruvalluru, Gimbrone, Keyes, Pathak' },
+
+      // ---- skills ----
+      { filterCat: 'Skills', cat: 'Skills', item: 'GenAI', title: 'Generative AI & LLMs', hasChips: true, chips: ['Generative AI', 'LLMs', 'RAG', 'LangChain', 'Prompt Engineering'] },
+      { filterCat: 'Skills', cat: 'Skills', item: 'Machine Learning', title: 'Machine Learning & NLP', hasChips: true, chips: ['NLP', 'Deep Learning', 'PyTorch', 'TensorFlow', 'Scikit-Learn'] },
+      { filterCat: 'Skills', cat: 'Skills', item: 'Cloud', title: 'Cloud Platforms', hasChips: true, chips: ['Snowflake', 'AWS', 'Azure', 'GCP', 'Azure DevOps'] },
+      { filterCat: 'Skills', cat: 'Skills', item: 'Data', title: 'Data & Databases', hasChips: true, chips: ['PostgreSQL', 'Oracle', 'SQL Server', 'ETL/ELT'] },
+      { filterCat: 'Skills', cat: 'Skills', item: 'MLOps', title: 'MLOps & Languages', hasChips: true, chips: ['CI/CD', 'Model Monitoring', 'Python', 'SQL', 'R'] },
+      { filterCat: 'Skills', cat: 'Domain', item: 'Healthcare', title: 'Analytics & Healthcare', hasChips: true, chips: ['Tableau', 'Power BI', 'HIPAA', 'EMR', 'ICD-9/10', 'CPT', 'Clinical Trials'] },
+
+      // ---- certifications ----
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Snowflake', hasLogo: true, logoId: 'logo-snowflake', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', external: true, label: 'Snowflake', title: 'Generative AI & ML Development', sub: 'SnowPro Associate · GenAI Specialization' },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Microsoft', hasLogo: true, logoId: 'logo-microsoft', href: 'https://learn.microsoft.com/en-us/users/rhithnc/credentials/bbe94e0272383152', external: true, label: 'Microsoft', title: 'Azure Fundamentals (AZ-900)', sub: 'Microsoft Certified' },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'AAPC', hasLogo: true, logoId: 'logo-aapc', href: 'https://www.aapc.com/', external: true, label: 'AAPC', title: 'Certified Professional Coder (CPC)', sub: 'AAPC · Medical coding credential' },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Google Cloud', hasLogo: true, logoId: 'logo-gcp', href: 'https://www.credly.com/users/rohith-thiruvalluru/badges/credly', external: true, label: 'Google Cloud', title: 'Generative AI Leader Specialization', sub: 'Verified on Credly' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Claude 101', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Claude Code 101', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Claude Code in Action', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'AI Fluency: Framework & Foundations', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Building with the Claude API', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Introduction to Model Context Protocol', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Teaching AI Fluency', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'AI Fluency for Nonprofits', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'AI Capabilities and Limitations', sub: 'Anthropic Academy' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Registered', title: 'Claude with Amazon Bedrock', sub: 'Anthropic Academy · In Progress' },
+        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Registered', title: 'Claude on Google Cloud', sub: 'Anthropic Academy · In Progress' },
+      { filterCat: 'Certifications', cat: 'Education', item: 'Indiana University', hasLogo: true, logoId: 'logo-iu', label: 'M.S. · 2018', title: 'M.S. Health Informatics', sub: 'Indiana University – Purdue University Indianapolis' },
+      { filterCat: 'Certifications', cat: 'Education', item: 'Cornell', hasLogo: true, logoId: 'logo-cornell', label: 'Leadership', title: 'Leadership Essentials', sub: 'Cornell University' },
+
+      // ---- pinned contact ----
+      { filterCat: 'Certifications', pinned: true, cat: 'Say hi', catColor: GREEN, item: 'Contact', href: 'mailto:thiruvallururohith@gmail.com', external: true, bg: '#f3f8f3', label: 'Open to new roles', title: 'Let\u2019s grow something together', body: 'thiruvallururohith@gmail.com — reach out on LinkedIn or grab my résumé from the top-right.' }
+    ];
+
+    const filtered = (filter === 'All' || filter === 'Experience') ? [] : raw.filter(function (c) { return c.filterCat === filter; });
+
+    const experience = [
+      { company: 'NYC Health + Hospitals', location: 'New York, NY', title: 'Senior AI/ML Engineer — Healthcare', dates: 'Jun 2025 — Present', bullets: [
+        'Built and operated end-to-end MLOps pipelines on Azure DevOps automating model retraining, validation, and monitoring for production healthcare AI systems, while architecting the underlying Snowflake data warehouse consolidating clinical, operational, and financial data across 11 hospitals and 70+ health centers for 200+ self-service analytics users.',
+        'Spearheaded implementation of Snowflake Cortex AI features and generative-AI prototypes — semantic model development, AI-powered chatbots, and LLM-based clinical documentation assistants — reducing manual analyst workload by 30+ hours per week.',
+        'Deployed MLOps pipelines with CI/CD integration and automated model monitoring & feedback loops, detecting performance degradation and triggering retraining workflows to sustain accuracy across clinical and operational environments.',
+        'Operationalized an AI assurance and governance framework for healthcare AI, establishing guardrails for responsible deployment in compliance with HIPAA, data governance standards, and pharmaceutical-grade quality frameworks.',
+        'Engineered automated ETL pipelines in Python, SQL, and Azure DevOps to process 10M+ healthcare records monthly, improving data freshness from weekly to near real-time and cutting manual data prep by 75%.'
+      ] },
+      { company: 'Weill Cornell Medicine', location: 'New York, NY', title: 'Senior Health Informatics Analyst', dates: 'Jul 2021 — Mar 2025', bullets: [
+        'Partnered with senior faculty to improve department operations by reducing silos, strengthening team collaboration, and enhancing cross-functional communication across clinical and research teams.',
+        'Architected healthcare data solutions — database design, system integrations, and technical infrastructure — to advance departmental analytics capabilities and support clinical decision-making.',
+        'Built end-to-end analytics using Python, R, and statistical modeling to investigate depression and social determinants of health, delivering insights through interactive Tableau and Power BI dashboards.',
+        'Deployed AWS cloud infrastructure to store, process, and analyze large-scale healthcare datasets, enabling secure, scalable workflows while optimizing database performance and data integrity.',
+        'Collaborated with clinical, research, and operations stakeholders across pharmaceutical research initiatives, translating complex data requirements into actionable analytics and ensuring regulatory compliance.'
+      ] },
+      { company: 'Weill Cornell Medicine', location: 'New York, NY', title: 'Health Informatics Analyst', dates: 'Mar 2019 — Jun 2021', bullets: [
+        'Developed predictive models and algorithms using machine learning, NLP, and statistical methods to analyze large-scale clinical datasets and deliver actionable insights.',
+        'Built data analytics infrastructure from scratch, establishing collection, analysis, and reporting frameworks to support departmental research and operational decision-making.',
+        'Created visualizations and dashboards that distilled complex data into clear insights, enabling data-driven decisions for clinical and administrative stakeholders.',
+        'Processed and analyzed pharmaceutical R&D and clinical trial data structures, applying NLP and ML to extract insights from unstructured clinical documentation.'
+      ] },
+      { company: 'Indiana University', location: 'Indianapolis, IN', title: 'Clinical Data Scientist', dates: 'Aug 2017 — Aug 2018', bullets: [
+        'Developed machine learning models and predictive algorithms using Python, R, SQL, and SAS to analyze complex clinical datasets, delivering actionable insights for patient outcomes and research initiatives.',
+        'Built data integration pipelines to validate and harmonize large-scale structured and unstructured healthcare data from disparate sources, ensuring quality and consistency for advanced analytics.',
+        'Communicated complex analytical findings to clinical teams, executive leadership, and technical stakeholders, translating data-driven insights into strategic, evidence-based recommendations.'
+      ] },
+      { company: 'Indiana University', location: 'Indianapolis, IN', title: 'Research Data Analyst', dates: 'Oct 2016 — Jul 2017', bullets: [
+        'Engineered ETL pipelines using SQL and Python to extract, transform, and validate clinical research data, driving process improvements and enhanced service delivery for research programs.',
+        'Built interactive dashboards in Tableau and Power BI by integrating disparate healthcare data sources, translating complex business requirements into actionable analytics.',
+        'Established a data governance framework — quality management, metadata standards, and biomedical informatics best practices using R and SAS — ensuring data integrity and regulatory compliance across research initiatives.'
+      ] }
+    ];
+    const EXP_LOGOS = {
+      'NYC Health + Hospitals': LOGOS['logo-hh'],
+      'Weill Cornell Medicine': LOGOS['logo-wcm'],
+      'Indiana University': LOGOS['logo-iu']
+    };
+    experience.forEach(function (j, i) { j.no = ('0' + (i + 1)).slice(-2); j.current = i === 0; j.logoSrc = EXP_LOGOS[j.company] || ''; j.slotId = 'exp-logo-' + i; });
+    const collaborators = [
+      { name: 'Columbia University', role: 'Psychiatric epidemiology', logoId: 'collab-columbia', logoSrc: LOGOS['logo-columbia'] },
+      { name: 'UCLA', role: 'Clinical ML & suicide-risk research', logoId: 'collab-ucla', logoSrc: LOGOS['logo-ucla'] },
+      { name: 'Wright State University', role: 'AI Institute · clinical NLP', logoId: 'collab-wright', logoSrc: LOGOS['logo-wright'] },
+      { name: 'Weill Cornell Medicine', role: 'Clinical informatics research', logoId: 'collab-wcm', logoSrc: LOGOS['logo-wcm'] },
+      { name: 'Indiana University', role: 'Health informatics & data science', logoId: 'collab-iu', logoSrc: LOGOS['logo-iu'] },
+      { name: 'NYC Health + Hospitals', role: 'Enterprise healthcare AI', logoId: 'collab-hh', logoSrc: LOGOS['logo-hh'] },
+      { name: 'JAMA Network', role: 'Peer-reviewed publication', logoId: 'collab-jama', logoSrc: LOGOS['logo-jama'] },
+      { name: 'AAPC', role: 'Certified Professional Coder (CPC)', logoId: 'collab-aapc', logoSrc: LOGOS['logo-aapc'] }
+    ];
+
+    const CHIP_PALETTE = [
+      { bg: '#d7f2b5', fg: '#3a5618', bd: '#b3c996' },
+      { bg: '#fad2b5', fg: '#853a21', bd: '#cfad96' },
+      { bg: '#cbcff9', fg: '#312e81', bd: '#a8acce' },
+      { bg: '#c9e6f8', fg: '#1e4a63', bd: '#a0c4da' },
+      { bg: '#f8cdd8', fg: '#7a2141', bd: '#d3a0af' }
+    ];
+
+    const cards = filtered.map(function (c) {
+      const hasText = !!(c.label || c.title || c.sub || c.body || c.hasChips) && !c.isStat;
+      return {
+        cat: c.cat, item: c.item,
+        catColor: c.catColor || GREEN,
+        labelColor: c.labelColor || '#b0b0a6',
+        href: c.href || '#top',
+        target: c.href && c.href.indexOf('#') !== 0 ? '_blank' : '_self',
+        external: !!c.external,
+        bg: c.bg || '#fff',
+        isPhoto: !!c.isPhoto, photoH: c.photoH || '300px', slotId: c.slotId || '', slotPh: c.slotPh || 'Drop an image',
+        photoSrc: c.isPhoto ? PORTRAIT : '',
+        isStat: !!c.isStat, statValue: c.statValue || '', statLabel: c.statLabel || '',
+        hasText: hasText,
+        hasLogo: !!c.hasLogo, logoId: c.logoId || '', logoSrc: (c.logoId && LOGOS[c.logoId]) || '',
+        label: c.label || '', title: c.title || '', sub: c.sub || '', body: c.body || '',
+        hasChips: !!c.hasChips,
+        chips: (c.chips || []).map(function (ch, i) {
+          const col = CHIP_PALETTE[i % CHIP_PALETTE.length];
+          return { label: ch, bg: col.bg, fg: col.fg, bd: col.bd };
+        })
+      };
+    });
+
+    const PAGES = {
+      Experience: { title: 'experience.', desc: 'Roles where I\u2019ve turned messy clinical data into platforms and models that hospitals actually run on \u2014 from Indiana University to NYC Health + Hospitals.' },
+      Research: { title: 'research.', desc: 'Peer-reviewed work in psychiatric epidemiology and clinical NLP, in collaboration with Weill Cornell, Columbia, and UCLA.' },
+      Skills: { title: 'skills.', desc: 'The toolkit I reach for \u2014 across AI/ML and generative AI, cloud & data platforms, MLOps, and the healthcare domain.' },
+      Certifications: { title: 'certifications.', desc: 'Credentials, specializations, and education that keep the toolkit sharp.' }
+    };
+    const page = PAGES[filter] || null;
+
+    const self = this;
+    const nav = cats.map(function (cat) {
+      const on = filter === cat;
+      return {
+        label: cat,
+        color: on ? '#ffffff' : '#6f6f68',
+        bg: on ? GREEN : 'transparent',
+        onClick: function () { self.setState({ filter: on ? 'All' : cat }); }
+      };
+    });
+
+    return {
+      setAll: function () { self.setState({ filter: 'All' }); },
+      nav: nav,
+      showHero: filter === 'All',
+      showExperience: filter === 'Experience',
+      experience: experience,
+      collaborators: collaborators,
+      impact: [
+        { value: '9+', label: 'years building healthcare AI, ML & informatics.' },
+        { value: '4', label: 'Ivy League university health systems collaborated with over the years.' },
+        { value: '6x', label: 'cloud, ML & AI certified.' },
+        { value: '11', label: 'hospitals unified on a single enterprise Snowflake platform.' },
+        { value: '70+', label: 'health centers connected across the NYC public health system.' }
+      ],
+      highlights: [
+        { meta: 'Jun 2025 — Present', title: 'Senior AI/ML Engineer, NYC Health + Hospitals', tag: 'Role', href: 'https://www.nychealthandhospitals.org/', target: '_blank' },
+        { meta: '2025 · JAMA Netw. Open', title: 'Schizophrenia, Bipolar, or MDD and Postacute Sequelae of COVID-19', tag: 'Research', href: 'https://orcid.org/0000-0002-9229-8574', target: '_blank' },
+        { meta: '2023 · J. Psych. Research', title: 'Suicide & self-harm risk after 1.4M hospitalizations of men with mental illness', tag: 'Research', href: 'https://orcid.org/0000-0002-9229-8574', target: '_blank' },
+        { meta: 'Snowflake · Azure · GCP', title: 'GenAI & ML development, MLOps, and cloud data platforms', tag: 'Skills', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', target: '_blank' }
+      ],
+      pageTitle: page ? page.title : '',
+      pageDesc: page ? page.desc : '',
+      socials: [
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rhithnc/', icon: 'linkedin' },
+        { label: 'GitHub', href: 'https://github.com/rhithnc', icon: 'github' },
+        { label: 'ORCID', href: 'https://orcid.org/0000-0002-9229-8574', icon: 'orcid' },
+        { label: 'Résumé', href: 'Rohith-Thiruvalluru-Resume.pdf', icon: 'cv' }
+      ],
+      cards: cards
+    };
+  }
+}
+</script>
+</body>
+</html>
