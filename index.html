@@ -213,7 +213,7 @@
                 <sc-if value="{{ c.hasChips }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px;">
                     <sc-for list="{{ c.chips }}" as="chip" hint-placeholder-count="6">
-                      <span style="font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: {{ chip.fg }}; padding: 2px 6px; border-radius: 4px; background: {{ chip.bg }}; border: 1px solid {{ chip.bd }}; box-shadow: 0 1px 1.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);">{{ chip.label }}</span>
+                      <span onclick="{{ chip.onClick }}" title="{{ chip.tip }}" style="font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: {{ chip.fg }}; padding: 2px 6px; border-radius: 4px; background: {{ chip.bg }}; border: 1px solid {{ chip.bd }}; box-shadow: 0 1px 1.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04); cursor: {{ chip.cursor }}; text-decoration: {{ chip.deco }}; text-underline-offset: 2px;">{{ chip.label }}</span>
                     </sc-for>
                   </div>
                 </sc-if>
@@ -419,15 +419,12 @@ class Component extends DCLogic {
 
       // ---- certifications ----
       { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Certified', title: 'Claude Certified Architect — Foundations', sub: 'Plus Anthropic Academy courses and badges', hasChips: true, chips: ['Claude 101', 'Claude Code 101', 'Claude Code in Action', 'AI Fluency: Framework & Foundations', 'Teaching AI Fluency', 'AI Fluency for Nonprofits', 'AI Capabilities and Limitations', 'Building with the Claude API', 'Intro to Model Context Protocol', 'Claude with Amazon Bedrock (in progress)', 'Claude on Google Cloud (in progress)'] },
-      { filterCat: 'Certifications', cat: 'Certification', item: 'Snowflake', hasLogo: true, logoId: 'logo-snowflake', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', external: true, label: 'Snowflake', title: 'SnowPro Associate', sub: 'Plus two Snowflake GenAI credentials', hasChips: true, chips: ['Generative AI & ML Development', 'GenAI Specialization'] },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Snowflake', hasLogo: true, logoId: 'logo-snowflake', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', external: true, label: 'Snowflake', title: 'SnowPro Associate', sub: 'Plus two Snowflake GenAI credentials', hasChips: true, chips: [{ t: 'Generative AI & ML Development', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet' }, { t: 'GenAI Specialization', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet' }] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'Google Cloud', hasLogo: true, logoId: 'logo-gcp', href: 'https://www.credly.com/users/rohith-thiruvalluru/badges/credly', external: true, label: 'Google Cloud', title: 'Generative AI Leader Specialization', sub: 'Plus Google Cloud courses', hasChips: true, chips: ['Responsible AI: Applying AI Principles', 'Innovating with Google Cloud AI'] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'Microsoft', hasLogo: true, logoId: 'logo-microsoft', href: 'https://learn.microsoft.com/en-us/users/rhithnc/credentials/bbe94e0272383152', external: true, label: 'Microsoft', title: 'Azure Fundamentals (AZ-900)', sub: 'Microsoft Certified' },
       { filterCat: 'Certifications', cat: 'Certification', item: 'LangChain Academy', href: 'https://academy.langchain.com/', external: true, label: 'LangChain Academy · Projects', title: 'Agent projects with LangGraph', sub: 'Hands-on project badges', hasChips: true, chips: ['Ambient Agents with LangGraph', 'Deep Research with LangGraph'] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'AAPC', hasLogo: true, logoId: 'logo-aapc', href: 'https://www.aapc.com/', external: true, label: 'AAPC', title: 'Certified Professional Coder (CPC)', sub: 'AAPC · Medical coding credential' },
-      { filterCat: 'Certifications', cat: 'Education', item: 'Indiana University', hasLogo: true, logoId: 'logo-iu', label: 'M.S. · 2018', title: 'M.S. Health Informatics', sub: 'Indiana University – Purdue University Indianapolis' },
-      { filterCat: 'Certifications', cat: 'Education', item: 'JNTU', label: 'M.S. · 2016', title: 'M.S. Quality Assurance in Systems & Data Integrity', sub: 'Jawaharlal Nehru Technological University' },
-      { filterCat: 'Certifications', cat: 'Education', item: 'JNTU', label: 'B.S. · 2012', title: 'B.S. Pharmacy', sub: 'Jawaharlal Nehru Technological University' },
-      { filterCat: 'Certifications', cat: 'Education', item: 'Cornell', hasLogo: true, logoId: 'logo-cornell', label: 'Leadership', title: 'Leadership Essentials', sub: 'Cornell University' },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Cornell', hasLogo: true, logoId: 'logo-cornell', label: 'Leadership', title: 'Leadership Essentials', sub: 'Cornell University' },
 
       // ---- pinned contact ----
       { filterCat: 'Certifications', pinned: true, cat: 'Say hi', catColor: GREEN, item: 'Contact', href: 'mailto:thiruvallururohith@gmail.com', external: true, bg: '#f3f8f3', label: 'Open to new roles', title: 'Let\u2019s grow something together', body: 'thiruvallururohith@gmail.com — reach out on LinkedIn or grab my résumé from the top-right.' }
@@ -508,7 +505,20 @@ class Component extends DCLogic {
         hasChips: !!c.hasChips,
         chips: (c.chips || []).map(function (ch, i) {
           const col = CHIP_PALETTE[i % CHIP_PALETTE.length];
-          return { label: ch, bg: col.bg, fg: col.fg, bd: col.bd };
+          const label = (typeof ch === 'string') ? ch : ch.t;
+          const href = (typeof ch === 'string') ? '' : (ch.href || '');
+          return {
+            label: label, bg: col.bg, fg: col.fg, bd: col.bd,
+            cursor: href ? 'pointer' : 'inherit',
+            deco: href ? 'underline' : 'none',
+            tip: href ? 'Verify credential' : '',
+            onClick: function (e) {
+              if (!href) return;
+              if (e && e.preventDefault) e.preventDefault();
+              if (e && e.stopPropagation) e.stopPropagation();
+              window.open(href, '_blank', 'noopener');
+            }
+          };
         })
       };
     });
@@ -517,7 +527,7 @@ class Component extends DCLogic {
       Experience: { title: 'experience.', desc: 'Roles where I\u2019ve turned messy clinical data into platforms and models that hospitals actually run on \u2014 from Indiana University to NYC Health + Hospitals.' },
       Research: { title: 'research.', desc: 'Peer-reviewed work in psychiatric epidemiology and clinical NLP, in collaboration with Weill Cornell, Columbia, and UCLA.' },
       Skills: { title: 'skills.', desc: 'The toolkit I reach for \u2014 across AI/ML and generative AI, cloud & data platforms, MLOps, and the healthcare domain.' },
-      Certifications: { title: 'certifications.', desc: 'Credentials, specializations, and education that keep the toolkit sharp.' }
+      Certifications: { title: 'certifications.', desc: 'Credentials, specializations, and course badges that keep the toolkit sharp.' }
     };
     const page = PAGES[filter] || null;
 
