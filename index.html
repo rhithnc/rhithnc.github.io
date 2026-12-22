@@ -46,19 +46,19 @@
 <div id="cg-root" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;">
 
   <!-- NAV -->
-  <header style="position: sticky; top: 0; z-index: 50; padding-bottom: 20px;">
+  <header style="position: sticky; top: 0; z-index: 50; padding-bottom: 14px;">
     <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(to bottom, #fbfbfa 0%, #fbfbfa 72%, rgba(251,251,250,0)); pointer-events: none;"></div>
-    <div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 16px 28px 0;">
-    <div class="cg-nav-card" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(251,251,250,0.82); border: 1px solid rgba(0,0,0,0.07); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+    <div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 10px 28px 0;">
+    <div class="cg-nav-card" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(251,251,250,0.82); border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
       <nav style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-        <button onclick="{{ setAll }}" style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 600; font-size: 15.5px; padding: 7px 12px; border: none; background: none; border-radius: 9px; color: #1c1c1a; cursor: pointer; transition: background .2s ease;" style-hover="background:rgba(0,0,0,0.05)">Rohith</button>
+        <button onclick="{{ setAll }}" style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 600; font-size: 13.5px; padding: 5px 10px; border: none; background: none; border-radius: 8px; color: #1c1c1a; cursor: pointer; transition: background .2s ease;" style-hover="background:rgba(0,0,0,0.05)">Rohith</button>
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
-          <button data-navcat="{{ n.label }}" onclick="{{ n.onClick }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; color: {{ n.color }}; background: {{ n.bg }}; padding: 7px 11px; border: none; border-radius: 9px; cursor: pointer; transition: color .2s ease, background .2s ease;">{{ n.label }}</button>
+          <button data-navcat="{{ n.label }}" onclick="{{ n.onClick }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; color: {{ n.color }}; background: {{ n.bg }}; padding: 5px 9px; border: none; border-radius: 8px; cursor: pointer; transition: color .2s ease, background .2s ease;">{{ n.label }}</button>
         </sc-for>
       </nav>
       <nav style="display: flex; align-items: center; gap: 4px;">
         <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
-          <a href="{{ s.href }}" target="_blank" aria-label="{{ s.label }}" title="{{ s.label }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 15px; color: #6f6f68; padding: 7px 11px; border-radius: 9px; transition: color .2s ease, background .2s ease;" style-hover="color:#1c1c1a;background:rgba(0,0,0,0.05)">{{ s.label }}</a>
+          <a href="{{ s.href }}" target="_blank" aria-label="{{ s.label }}" title="{{ s.label }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; color: #6f6f68; padding: 5px 9px; border-radius: 8px; transition: color .2s ease, background .2s ease;" style-hover="color:#1c1c1a;background:rgba(0,0,0,0.05)">{{ s.label }}</a>
         </sc-for>
       </nav>
     </div>
@@ -98,20 +98,6 @@
     <section style="padding: 60px 0 40px; max-width: 720px;">
       <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(54px, 8vw, 88px); line-height: 1; letter-spacing: -0.03em; color: #1c1c1a;">{{ pageTitle }}</h1>
       <p style="margin-top: 24px; font-size: 16.5px; line-height: 1.6; color: #8a8a80; max-width: 620px;">{{ pageDesc }}</p>
-    </section>
-    </sc-if>
-
-    <!-- HOME: selected work -->
-    <sc-if value="{{ showHero }}" hint-placeholder-val="{{ true }}">
-    <section style="padding: 8px 0 20px; max-width: 860px;">
-      <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 4px;">Selected work</div>
-      <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="4">
-        <a data-card="" href="{{ h.href }}" target="{{ h.target }}" style="opacity: 0; text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; border-top: 1px solid rgba(0,0,0,0.08); padding: 24px 0; transition: background .25s ease;" style-hover="background:rgba(0,0,0,0.015)">
-          <span style="font-size: 13px; font-weight: 600; color: #8a8a80; min-width: 128px;">{{ h.meta }}</span>
-          <span style="flex: 1; min-width: 260px; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.32; letter-spacing: -0.01em; color: #1c1c1a;">{{ h.title }}</span>
-          <span style="font-size: 13px; color: #b0b0a6;">{{ h.tag }}</span>
-        </a>
-      </sc-for>
     </section>
     </sc-if>
 
@@ -432,22 +418,12 @@ class Component extends DCLogic {
       { filterCat: 'Skills', cat: 'Domain', item: 'Healthcare', title: 'Analytics & Healthcare', hasChips: true, chips: ['Tableau', 'Power BI', 'HIPAA', 'EMR', 'ICD-9/10', 'CPT', 'Clinical Trials'] },
 
       // ---- certifications ----
-      { filterCat: 'Certifications', cat: 'Certification', item: 'Snowflake', hasLogo: true, logoId: 'logo-snowflake', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', external: true, label: 'Snowflake', title: 'Generative AI & ML Development', sub: 'SnowPro Associate · GenAI Specialization' },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Certified', title: 'Claude Certified Architect — Foundations', sub: 'Plus Anthropic Academy courses and badges', hasChips: true, chips: ['Claude 101', 'Claude Code 101', 'Claude Code in Action', 'AI Fluency: Framework & Foundations', 'Teaching AI Fluency', 'AI Fluency for Nonprofits', 'AI Capabilities and Limitations', 'Building with the Claude API', 'Intro to Model Context Protocol', 'Claude with Amazon Bedrock (in progress)', 'Claude on Google Cloud (in progress)'] },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Snowflake', hasLogo: true, logoId: 'logo-snowflake', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', external: true, label: 'Snowflake', title: 'SnowPro Associate', sub: 'Plus two Snowflake GenAI credentials', hasChips: true, chips: ['Generative AI & ML Development', 'GenAI Specialization'] },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Google Cloud', hasLogo: true, logoId: 'logo-gcp', href: 'https://www.credly.com/users/rohith-thiruvalluru/badges/credly', external: true, label: 'Google Cloud', title: 'Generative AI Leader Specialization', sub: 'Plus Google Cloud courses', hasChips: true, chips: ['Responsible AI: Applying AI Principles', 'Innovating with Google Cloud AI'] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'Microsoft', hasLogo: true, logoId: 'logo-microsoft', href: 'https://learn.microsoft.com/en-us/users/rhithnc/credentials/bbe94e0272383152', external: true, label: 'Microsoft', title: 'Azure Fundamentals (AZ-900)', sub: 'Microsoft Certified' },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'LangChain Academy', href: 'https://academy.langchain.com/', external: true, label: 'LangChain Academy · Projects', title: 'Agent projects with LangGraph', sub: 'Hands-on project badges', hasChips: true, chips: ['Ambient Agents with LangGraph', 'Deep Research with LangGraph'] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'AAPC', hasLogo: true, logoId: 'logo-aapc', href: 'https://www.aapc.com/', external: true, label: 'AAPC', title: 'Certified Professional Coder (CPC)', sub: 'AAPC · Medical coding credential' },
-      { filterCat: 'Certifications', cat: 'Certification', item: 'Google Cloud', hasLogo: true, logoId: 'logo-gcp', href: 'https://www.credly.com/users/rohith-thiruvalluru/badges/credly', external: true, label: 'Google Cloud', title: 'Generative AI Leader Specialization', sub: 'Verified on Credly' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Certified', title: 'Claude Certified Architect — Foundations', sub: 'Anthropic' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Claude 101', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Claude Code 101', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Claude Code in Action', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'AI Fluency: Framework & Foundations', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Building with the Claude API', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Introduction to Model Context Protocol', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'Teaching AI Fluency', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'AI Fluency for Nonprofits', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Completed', title: 'AI Capabilities and Limitations', sub: 'Anthropic Academy' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Registered', title: 'Claude with Amazon Bedrock', sub: 'Anthropic Academy · In Progress' },
-        { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Registered', title: 'Claude on Google Cloud', sub: 'Anthropic Academy · In Progress' },
       { filterCat: 'Certifications', cat: 'Education', item: 'Indiana University', hasLogo: true, logoId: 'logo-iu', label: 'M.S. · 2018', title: 'M.S. Health Informatics', sub: 'Indiana University – Purdue University Indianapolis' },
       { filterCat: 'Certifications', cat: 'Education', item: 'JNTU', label: 'M.S. · 2016', title: 'M.S. Quality Assurance in Systems & Data Integrity', sub: 'Jawaharlal Nehru Technological University' },
       { filterCat: 'Certifications', cat: 'Education', item: 'JNTU', label: 'B.S. · 2012', title: 'B.S. Pharmacy', sub: 'Jawaharlal Nehru Technological University' },
