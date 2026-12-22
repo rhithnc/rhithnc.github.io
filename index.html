@@ -425,7 +425,6 @@ class Component extends DCLogic {
       { filterCat: 'Certifications', cat: 'Certification', item: 'Cornell', hasLogo: true, logoId: 'logo-cornell', label: 'Leadership', title: 'Leadership Essentials', sub: 'Cornell University' },
 
       // ---- pinned contact ----
-      { filterCat: 'Certifications', pinned: true, cat: 'Say hi', catColor: GREEN, item: 'Contact', href: 'mailto:thiruvallururohith@gmail.com', external: true, bg: '#f3f8f3', label: 'Open to new roles', title: 'Let\u2019s grow something together', body: 'thiruvallururohith@gmail.com. Reach out on LinkedIn or grab my résumé from the top-right.' }
     ];
 
     const filtered = (filter === 'All' || filter === 'Experience') ? [] : raw.filter(function (c) { return c.filterCat === filter; });
