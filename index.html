@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <title>Rohith Thiruvalluru</title>
-<meta name="description" content="Rohith Thiruvalluru — Senior AI/ML Engineer building production healthcare AI, MLOps, and clinical research.">
+<meta name="description" content="Rohith Thiruvalluru, Senior AI/ML Engineer building production healthcare AI, MLOps, and clinical research.">
 <meta property="og:title" content="Rohith Thiruvalluru">
 <meta property="og:description" content="Production healthcare AI, MLOps, and clinical research.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
@@ -43,7 +43,7 @@
   }
 </style>
 </helmet>
-<div id="cg-root" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;">
+<div id="cg-root" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column;">
 
   <!-- NAV -->
   <header style="position: sticky; top: 0; z-index: 50; padding-bottom: 14px;">
@@ -65,7 +65,7 @@
     </div>
   </header>
 
-  <main id="top" style="max-width: 1120px; margin: 0 auto; padding: 0 28px 40px;">
+  <main id="top" style="width: 100%; box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 0 28px 24px; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center;">
 
     <!-- HERO + numbers (home only) -->
     <sc-if value="{{ showHero }}" hint-placeholder-val="{{ true }}">
@@ -224,14 +224,11 @@
       </sc-for>
     </section>
 
-    <!-- FOOTER -->
-    <footer style="text-align: center; padding: 70px 0 40px;">
-      <div style="display: inline-flex; align-items: center; gap: 8px; color: #9a9a90; font-size: 14.5px;">
-        Built &amp; maintained by Rohith Thiruvalluru
-      </div>
-    </footer>
 
   </main>
+  <footer style="text-align: center; padding: 24px 28px 36px; flex-shrink: 0;">
+    <div style="color: #9a9a90; font-size: 14.5px;">Built &amp; maintained by Rohith Thiruvalluru</div>
+  </footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;}}">
@@ -374,9 +371,9 @@ class Component extends DCLogic {
 
     const raw = [
       // ---- experience ----
-      { filterCat: 'Experience', cat: 'Experience', item: 'NYC Health + Hospitals', hasLogo: true, logoId: 'logo-hh', label: 'Jun 2025 — Present', title: 'Senior AI/ML Engineer', body: 'Own the AI platform: MLOps on Azure and Kubernetes, CI/CD, and an enterprise Snowflake data platform for 11 hospitals, 70+ health centers, and 200+ analytics users. Lead the engineers delivering it and set the responsible AI guardrails under HIPAA.' },
-      { filterCat: 'Experience', cat: 'Experience', item: 'Weill Cornell Medicine', hasLogo: true, logoId: 'logo-wcm', label: '2019 — 2025', title: 'Senior Health Informatics Analyst', body: 'Supervised and mentored analysts and led cross-functional programs with senior faculty and clinical leadership, alongside research analytics on depression & the social determinants of health on secure AWS infrastructure.' },
-      { filterCat: 'Experience', cat: 'Experience', item: 'Indiana University', hasLogo: true, logoId: 'logo-iu', label: '2016 — 2018', title: 'Clinical Data Scientist', body: 'Built ML, predictive, and NLP models in Python, R, SQL & SAS across complex clinical data, with validated pipelines harmonizing structured and unstructured sources.' },
+      { filterCat: 'Experience', cat: 'Experience', item: 'NYC Health + Hospitals', hasLogo: true, logoId: 'logo-hh', label: 'Jun 2025 - Present', title: 'Senior AI/ML Engineer', body: 'Own the AI platform: MLOps on Azure and Kubernetes, CI/CD, and an enterprise Snowflake data platform for 11 hospitals, 70+ health centers, and 200+ analytics users. Lead the engineers delivering it and set the responsible AI guardrails under HIPAA.' },
+      { filterCat: 'Experience', cat: 'Experience', item: 'Weill Cornell Medicine', hasLogo: true, logoId: 'logo-wcm', label: '2019 - 2025', title: 'Senior Health Informatics Analyst', body: 'Supervised and mentored analysts and led cross-functional programs with senior faculty and clinical leadership, alongside research analytics on depression & the social determinants of health on secure AWS infrastructure.' },
+      { filterCat: 'Experience', cat: 'Experience', item: 'Indiana University', hasLogo: true, logoId: 'logo-iu', label: '2016 - 2018', title: 'Clinical Data Scientist', body: 'Built ML, predictive, and NLP models in Python, R, SQL & SAS across complex clinical data, with validated pipelines harmonizing structured and unstructured sources.' },
 
       // ---- institutions / collaborators (logo placeholders) ----
       { filterCat: 'Experience', cat: 'Collaborators', item: 'Research network', hasLogo: true, logoId: 'logo-columbia', label: 'Ivy League', title: 'Columbia University', sub: 'Psychiatric epidemiology collaborator' },
@@ -393,13 +390,13 @@ class Component extends DCLogic {
 
       // ---- research ----
       { filterCat: 'Research', cat: 'Research', item: 'Medical Care', href: 'https://scholar.google.com/citations?user=', external: true, label: '2021 · Medical Care', title: 'Using machine learning to differentiate risk of suicide attempt & self-harm after general medical hospitalization of women with mental illness', sub: 'Edgcomb, Thiruvalluru, Pathak, Brooks III · Cited by 37' },
-      { filterCat: 'Research', cat: 'Research', item: 'Psychiatric Research & Clinical Practice', href: 'https://scholar.google.com/citations?user=', external: true, label: '2022 · Psychiatric Research & Clinical Practice', title: 'Mental health–related emergency department visits among children during the early COVID-19 pandemic', sub: 'Edgcomb, Benson, Tseng, Thiruvalluru, Pathak, Bussing, et al. · Cited by 15' },
+      { filterCat: 'Research', cat: 'Research', item: 'Psychiatric Research & Clinical Practice', href: 'https://scholar.google.com/citations?user=', external: true, label: '2022 · Psychiatric Research & Clinical Practice', title: 'Mental health-related emergency department visits among children during the early COVID-19 pandemic', sub: 'Edgcomb, Benson, Tseng, Thiruvalluru, Pathak, Bussing, et al. · Cited by 15' },
       { filterCat: 'Research', cat: 'Research', item: 'Translational Psychiatry', href: 'https://scholar.google.com/citations?user=', external: true, label: '2022 · Translational Psychiatry', title: 'Trends in psychiatric diagnoses by COVID-19 infection & hospitalization among patients with and without recent psychiatric diagnoses in NYC', sub: 'Xiao, Sharma, Thiruvalluru, Gimbrone, Weissman, et al. · Cited by 13' },
       { filterCat: 'Research', cat: 'Research', item: 'J. Psychiatric Research', href: 'https://scholar.google.com/citations?user=', external: true, label: '2023 · Journal of Psychiatric Research', title: 'Risk of suicide attempts & self-harm after 1.4M general medical hospitalizations of men with mental illness', sub: 'Thiruvalluru, Edgcomb, Brooks III, Pathak · Cited by 9' },
       { filterCat: 'Research', cat: 'Research', item: 'AMIA Summits', href: 'https://scholar.google.com/citations?user=', external: true, label: '2021 · AMIA Summits on Translational Science', title: 'Comparing suicide-risk insights derived from clinical and social-media data', sub: 'Thiruvalluru, Gaur, Thirunarayan, Sheth, Pathak · Cited by 7' },
       { filterCat: 'Research', cat: 'Research', item: 'JAMA Network Open', href: 'https://scholar.google.com/citations?user=', external: true, label: '2025 · JAMA Network Open', title: 'Schizophrenia, Bipolar, or Major Depressive Disorder and Postacute Sequelae of COVID-19', sub: 'Vekaria, Thiruvalluru, Verzani, Abedian, Olfson, Patra, et al. · Cited by 4' },
       { filterCat: 'Research', cat: 'Research', item: 'medRxiv', href: 'https://scholar.google.com/citations?user=', external: true, label: '2023 · medRxiv (preprint)', title: 'Trends in healthcare service disruptions & associations with COVID-19 outcomes among patients with SMI vs. non-SMI', sub: 'Thiruvalluru, Sharma, Olfson, Keyes, Weissman, et al. · Cited by 2' },
-      { filterCat: 'Research', cat: 'Research', item: 'JAACAP', href: 'https://scholar.google.com/citations?user=', external: true, label: '2021 · J. Am. Acad. Child & Adolescent Psychiatry', title: 'Clinical & demographic variation in children\u2019s mental health–related emergency department visits during the COVID-19 pandemic', sub: 'Edgcomb, Benson, Bussing, Thiruvalluru, Pathak, Zima · Cited by 1' },
+      { filterCat: 'Research', cat: 'Research', item: 'JAACAP', href: 'https://scholar.google.com/citations?user=', external: true, label: '2021 · J. Am. Acad. Child & Adolescent Psychiatry', title: 'Clinical & demographic variation in children\u2019s mental health-related emergency department visits during the COVID-19 pandemic', sub: 'Edgcomb, Benson, Bussing, Thiruvalluru, Pathak, Zima · Cited by 1' },
       { filterCat: 'Research', cat: 'Research', item: 'AcademyHealth ARM', href: 'https://scholar.google.com/citations?user=', external: true, label: '2025 · AcademyHealth Annual Research Meeting', title: 'Association between serious mental illness and development of PASC: evidence from the RECOVER PCORnet EHR initiative', sub: 'Vekaria, Thiruvalluru, Verzani, Abedian, Patra, Olfson, et al.' },
       { filterCat: 'Research', cat: 'Research', item: 'medRxiv', href: 'https://scholar.google.com/citations?user=', external: true, label: '2024 · medRxiv (preprint)', title: 'Evaluating gaps in mental & non-mental services utilization for individuals with and without a severe mental illness across NYC during COVID-19', sub: 'Thiruvalluru, Olfson, Keyes, Weissman, Pathak, Xiao' },
       { filterCat: 'Research', cat: 'Research', item: 'AcademyHealth ARM', href: 'https://scholar.google.com/citations?user=', external: true, label: '2024 · AcademyHealth Annual Research Meeting', title: 'Healthcare services utilization among individuals with and without severe mental illness during the COVID-19 pandemic in NYC', sub: 'Thiruvalluru, Sharma, Vekaria, Olfson, Pathak, Xiao' },
@@ -419,7 +416,7 @@ class Component extends DCLogic {
       { filterCat: 'Skills', cat: 'Domain', item: 'Healthcare', title: 'Analytics & Healthcare', hasChips: true, chips: ['Tableau', 'Power BI', 'EMR', 'HIPAA', 'NIST', 'ICD-9/10', 'HCPCS', 'CPT', 'Clinical Trial Data', 'Claims'] },
 
       // ---- certifications ----
-      { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Certified', title: 'Claude Certified Architect — Foundations', sub: 'Plus Anthropic Academy courses and badges', hasChips: true, chips: ['Claude 101', 'Claude Code 101', 'Claude Code in Action', 'AI Fluency: Framework & Foundations', 'Teaching AI Fluency', 'AI Fluency for Nonprofits', 'AI Capabilities and Limitations', 'Building with the Claude API', 'Intro to Model Context Protocol', 'Claude with Amazon Bedrock (in progress)', 'Claude on Google Cloud (in progress)'] },
+      { filterCat: 'Certifications', cat: 'Certification', item: 'Anthropic', hasLogo: true, logoId: 'logo-anthropic', href: 'https://academy.anthropic.com/', external: true, label: 'Anthropic · Certified', title: 'Claude Certified Architect: Foundations', sub: 'Plus Anthropic Academy courses and badges', hasChips: true, chips: ['Claude 101', 'Claude Code 101', 'Claude Code in Action', 'AI Fluency: Framework & Foundations', 'Teaching AI Fluency', 'AI Fluency for Nonprofits', 'AI Capabilities and Limitations', 'Building with the Claude API', 'Intro to Model Context Protocol', 'Claude with Amazon Bedrock (in progress)', 'Claude on Google Cloud (in progress)'] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'Snowflake', hasLogo: true, logoId: 'logo-snowflake', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', external: true, label: 'Snowflake', title: 'SnowPro Associate', sub: 'Plus two Snowflake GenAI credentials', hasChips: true, chips: [{ t: 'Generative AI & ML Development', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet' }, { t: 'GenAI Specialization', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet' }] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'Google Cloud', hasLogo: true, logoId: 'logo-gcp', href: 'https://www.credly.com/users/rohith-thiruvalluru/badges/credly', external: true, label: 'Google Cloud', title: 'Generative AI Leader Specialization', sub: 'Plus Google Cloud courses', hasChips: true, chips: ['Responsible AI: Applying AI Principles', 'Innovating with Google Cloud AI'] },
       { filterCat: 'Certifications', cat: 'Certification', item: 'Microsoft', hasLogo: true, logoId: 'logo-microsoft', href: 'https://learn.microsoft.com/en-us/users/rhithnc/credentials/bbe94e0272383152', external: true, label: 'Microsoft', title: 'Azure Fundamentals (AZ-900)', sub: 'Microsoft Certified' },
@@ -428,36 +425,36 @@ class Component extends DCLogic {
       { filterCat: 'Certifications', cat: 'Certification', item: 'Cornell', hasLogo: true, logoId: 'logo-cornell', label: 'Leadership', title: 'Leadership Essentials', sub: 'Cornell University' },
 
       // ---- pinned contact ----
-      { filterCat: 'Certifications', pinned: true, cat: 'Say hi', catColor: GREEN, item: 'Contact', href: 'mailto:thiruvallururohith@gmail.com', external: true, bg: '#f3f8f3', label: 'Open to new roles', title: 'Let\u2019s grow something together', body: 'thiruvallururohith@gmail.com — reach out on LinkedIn or grab my résumé from the top-right.' }
+      { filterCat: 'Certifications', pinned: true, cat: 'Say hi', catColor: GREEN, item: 'Contact', href: 'mailto:thiruvallururohith@gmail.com', external: true, bg: '#f3f8f3', label: 'Open to new roles', title: 'Let\u2019s grow something together', body: 'thiruvallururohith@gmail.com. Reach out on LinkedIn or grab my résumé from the top-right.' }
     ];
 
     const filtered = (filter === 'All' || filter === 'Experience') ? [] : raw.filter(function (c) { return c.filterCat === filter; });
 
     const experience = [
-      { company: 'NYC Health + Hospitals', location: 'New York, NY', title: 'Senior AI/ML Engineer — Healthcare', dates: 'Jun 2025 — Present', bullets: [
+      { company: 'NYC Health + Hospitals', location: 'New York, NY', title: 'Senior AI/ML Engineer, Healthcare', dates: 'Jun 2025 - Present', bullets: [
         'Own the AI platform engineering foundation for the system: end-to-end MLOps pipelines on Azure Cloud that automate model retraining, validation, and monitoring for production AI/ML systems, running on a Snowflake-based data warehouse that consolidates clinical, operational, and financial data across 11 hospitals and 70+ health centers for 200+ self-service analytics users.',
         'Lead and mentor the engineers delivering the AI platform, setting technical standards and priorities and coordinating work with security, data, and clinical partners.',
-        'Led delivery of Snowflake Cortex AI and generative AI prototypes — from semantic model development to AI-powered chatbots and LLM-based clinical documentation assistants — cutting manual analyst workload by 30+ hours per week while keeping every release inside the system\u2019s AI safety guardrails.',
+        'Led delivery of Snowflake Cortex AI and generative AI prototypes, from semantic model development to AI-powered chatbots and LLM-based clinical documentation assistants, cutting manual analyst workload by 30+ hours per week while keeping every release inside the system\u2019s AI safety guardrails.',
         'Standardized the deployment path for containerized ML services on Kubernetes (AKS) with Docker and FastAPI, provisioned through Terraform/Bicep, and built CI/CD-integrated monitoring and feedback loops that catch performance degradation and trigger retraining before clinicians see an impact.',
         'Operationalized an AI assurance and governance framework for healthcare AI applications, establishing guardrails for responsible AI deployment across clinical and operational use cases, including audit trails, explainability, and model drift and bias checks, in compliance with HIPAA, data governance standards, and pharmaceutical-grade quality frameworks.',
         'Engineered automated ETL pipelines using Python, SQL, and Azure DevOps to process and transform 10M+ healthcare records monthly, improving data freshness from weekly to near real-time and reducing manual data prep time by 75%.'
       ] },
-      { company: 'Weill Cornell Medicine', location: 'New York, NY', title: 'Senior Health Informatics Analyst', dates: 'Jul 2021 — Mar 2025', bullets: [
+      { company: 'Weill Cornell Medicine', location: 'New York, NY', title: 'Senior Health Informatics Analyst', dates: 'Jul 2021 - Mar 2025', bullets: [
         'Supervised and mentored analysts on the department\u2019s analytics team, setting priorities and reviewing work, while leading cross-functional programs with senior faculty and clinical leadership and keeping multi-stakeholder initiatives on schedule.',
         'Designed the healthcare AI infrastructure behind departmental analytics: database design, system integrations, and technical infrastructure that gave clinical teams a reliable, governed path from raw data to decision support.',
         'Delivered end-to-end analytics in Python, R, and statistical modeling on depression and social determinants of health, shipping the results as interactive Tableau and Power BI dashboards that stakeholders used to steer program decisions.',
         'Deployed AWS cloud infrastructure to store, process, and analyze large-scale healthcare datasets, enabling secure, scalable, and efficient workflows while optimizing database performance and data integrity.'
       ] },
-      { company: 'Weill Cornell Medicine', location: 'New York, NY', title: 'Health Informatics Analyst', dates: 'Mar 2019 — Jun 2021', bullets: [
+      { company: 'Weill Cornell Medicine', location: 'New York, NY', title: 'Health Informatics Analyst', dates: 'Mar 2019 - Jun 2021', bullets: [
         'Built predictive models and algorithms with machine learning, NLP, and statistical methods on large-scale clinical datasets, translating model output into recommendations clinicians and administrators could act on.',
         'Stood up the department\u2019s analytics infrastructure from scratch, defining collection, analysis, and reporting frameworks plus the data quality checks that kept research and operational reporting trustworthy.',
         'Processed and analyzed pharmaceutical R&D and clinical trial data structures, applying NLP and ML techniques to extract insights from unstructured clinical documentation.'
       ] },
-      { company: 'Indiana University', location: 'Indianapolis, IN', title: 'Clinical Data Scientist', dates: 'Aug 2017 — Aug 2018', bullets: [
+      { company: 'Indiana University', location: 'Indianapolis, IN', title: 'Clinical Data Scientist', dates: 'Aug 2017 - Aug 2018', bullets: [
         'Built machine learning and predictive models in Python, R, SQL, and SAS on clinical datasets, along with pipelines that cleaned and combined structured and unstructured data from multiple source systems.',
         'Presented findings to clinical teams, executives, and technical stakeholders, and turned them into recommendations for patient outcomes and research.'
       ] },
-      { company: 'Indiana University', location: 'Indianapolis, IN', title: 'Research Data Analyst', dates: 'Oct 2016 — Jul 2017', bullets: [
+      { company: 'Indiana University', location: 'Indianapolis, IN', title: 'Research Data Analyst', dates: 'Oct 2016 - Jul 2017', bullets: [
         'Built ETL pipelines in SQL and Python plus interactive Tableau and Power BI dashboards that unified separate healthcare data sources into a single reporting view for research and operational teams.',
         'Set up a data governance framework (data quality, metadata standards) in R and SAS to keep research data accurate and compliant.'
       ] }
@@ -525,9 +522,9 @@ class Component extends DCLogic {
     });
 
     const PAGES = {
-      Experience: { title: 'experience.', desc: 'Roles where I\u2019ve turned messy clinical data into platforms and models that hospitals actually run on \u2014 from Indiana University to NYC Health + Hospitals.' },
+      Experience: { title: 'experience.', desc: 'Roles where I\u2019ve turned messy clinical data into platforms and models that hospitals actually run on, from Indiana University to NYC Health + Hospitals.' },
       Research: { title: 'research.', desc: 'Peer-reviewed work in psychiatric epidemiology and clinical NLP, in collaboration with Weill Cornell, Columbia, and UCLA.' },
-      Skills: { title: 'skills.', desc: 'The toolkit I reach for \u2014 across AI/ML and generative AI, cloud & data platforms, MLOps, and the healthcare domain.' },
+      Skills: { title: 'skills.', desc: 'The toolkit I reach for, across AI/ML and generative AI, cloud & data platforms, MLOps, and the healthcare domain.' },
       Certifications: { title: 'certifications.', desc: 'Credentials, specializations, and course badges that keep the toolkit sharp.' }
     };
     const page = PAGES[filter] || null;
@@ -558,7 +555,7 @@ class Component extends DCLogic {
         { value: '70+', label: 'health centers connected across the NYC public health system.' }
       ],
       highlights: [
-        { meta: 'Jun 2025 — Present', title: 'Senior AI/ML Engineer, NYC Health + Hospitals', tag: 'Role', href: 'https://www.nychealthandhospitals.org/', target: '_blank' },
+        { meta: 'Jun 2025 - Present', title: 'Senior AI/ML Engineer, NYC Health + Hospitals', tag: 'Role', href: 'https://www.nychealthandhospitals.org/', target: '_blank' },
         { meta: '2025 · JAMA Netw. Open', title: 'Schizophrenia, Bipolar, or MDD and Postacute Sequelae of COVID-19', tag: 'Research', href: 'https://orcid.org/0000-0002-9229-8574', target: '_blank' },
         { meta: '2023 · J. Psych. Research', title: 'Suicide & self-harm risk after 1.4M hospitalizations of men with mental illness', tag: 'Research', href: 'https://orcid.org/0000-0002-9229-8574', target: '_blank' },
         { meta: 'Snowflake · Azure · GCP', title: 'GenAI & ML development, MLOps, and cloud data platforms', tag: 'Skills', href: 'https://achieve.snowflake.com/profile/rhithnc/wallet', target: '_blank' }
