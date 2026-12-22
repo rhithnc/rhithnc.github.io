@@ -43,7 +43,7 @@
   }
 </style>
 </helmet>
-<div id="cg-root" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column;">
+<div id="cg-root" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #1c1c1a; background: #fbfbfa; font-size: 14.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column;">
 
   <!-- NAV -->
   <header style="position: sticky; top: 0; z-index: 50; padding-bottom: 14px;">
@@ -51,14 +51,14 @@
     <div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 10px 28px 0;">
     <div class="cg-nav-card" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(251,251,250,0.82); border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
       <nav style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-        <button onclick="{{ setAll }}" style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 600; font-size: 13.5px; padding: 5px 10px; border: none; background: none; border-radius: 8px; color: #1c1c1a; cursor: pointer; transition: background .2s ease;" style-hover="background:rgba(0,0,0,0.05)">Rohith</button>
+        <button onclick="{{ setAll }}" style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 600; font-size: 12px; padding: 5px 10px; border: none; background: none; border-radius: 8px; color: #1c1c1a; cursor: pointer; transition: background .2s ease;" style-hover="background:rgba(0,0,0,0.05)">Rohith</button>
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
-          <button data-navcat="{{ n.label }}" onclick="{{ n.onClick }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; color: {{ n.color }}; background: {{ n.bg }}; padding: 5px 9px; border: none; border-radius: 8px; cursor: pointer; transition: color .2s ease, background .2s ease;">{{ n.label }}</button>
+          <button data-navcat="{{ n.label }}" onclick="{{ n.onClick }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; color: {{ n.color }}; background: {{ n.bg }}; padding: 5px 9px; border: none; border-radius: 8px; cursor: pointer; transition: color .2s ease, background .2s ease;">{{ n.label }}</button>
         </sc-for>
       </nav>
       <nav style="display: flex; align-items: center; gap: 4px;">
         <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
-          <a href="{{ s.href }}" target="_blank" aria-label="{{ s.label }}" title="{{ s.label }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 13.5px; color: #6f6f68; padding: 5px 9px; border-radius: 8px; transition: color .2s ease, background .2s ease;" style-hover="color:#1c1c1a;background:rgba(0,0,0,0.05)">{{ s.label }}</a>
+          <a href="{{ s.href }}" target="_blank" aria-label="{{ s.label }}" title="{{ s.label }}" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 12px; color: #6f6f68; padding: 5px 9px; border-radius: 8px; transition: color .2s ease, background .2s ease;" style-hover="color:#1c1c1a;background:rgba(0,0,0,0.05)">{{ s.label }}</a>
         </sc-for>
       </nav>
     </div>
@@ -70,23 +70,23 @@
     <!-- HERO + numbers (home only) -->
     <sc-if value="{{ showHero }}" hint-placeholder-val="{{ true }}">
     <section style="padding: 60px 0 12px;">
-      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(54px, 8vw, 88px); line-height: 1; letter-spacing: -0.03em; color: #1c1c1a;">rohith.</h1>
+      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(48.5px, 8vw, 79px); line-height: 1; letter-spacing: -0.03em; color: #1c1c1a;">rohith.</h1>
     </section>
     <section style="padding: 20px 0 48px; display: flex; gap: clamp(36px, 6vw, 80px); align-items: flex-start; flex-wrap: wrap;">
       <div style="flex: 1 1 440px; max-width: 640px;">
-        <p style="opacity: 0; animation: cg-rise .7s cubic-bezier(.2,.7,.2,1) .05s forwards; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(22px, 3vw, 30px); line-height: 1.42; letter-spacing: -0.01em; color: #22221f;">
+        <p style="opacity: 0; animation: cg-rise .7s cubic-bezier(.2,.7,.2,1) .05s forwards; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(20px, 3vw, 27px); line-height: 1.42; letter-spacing: -0.01em; color: #22221f;">
           Hey there, I'm Rohith <span style="font-family: 'Hanken Grotesk', sans-serif;">👋</span> I build <a href="https://www.linkedin.com/in/rhithnc/" target="_blank" style="text-decoration: underline; text-decoration-color: #d9d9d3; text-decoration-thickness: 2px; text-underline-offset: 4px;" style-hover="text-decoration-color:#1c1c1a">production healthcare AI</a> and lead AI platform delivery and responsible AI governance at <a href="https://www.nychealthandhospitals.org/" target="_blank" style="text-decoration: underline; text-decoration-color: #d9d9d3; text-decoration-thickness: 2px; text-underline-offset: 4px;" style-hover="text-decoration-color:#1c1c1a">NYC Health + Hospitals</a>, keeping clinical AI safe, reliable, and useful across 11 hospitals and 70+ health centers.
         </p>
-        <p style="opacity: 0; animation: cg-rise .7s cubic-bezier(.2,.7,.2,1) .16s forwards; margin-top: 20px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(17px, 2.1vw, 20px); line-height: 1.55; color: #57574f;">
+        <p style="opacity: 0; animation: cg-rise .7s cubic-bezier(.2,.7,.2,1) .16s forwards; margin-top: 20px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(15.5px, 2.1vw, 18px); line-height: 1.55; color: #57574f;">
           I like turning messy clinical data into reliable pipelines, AI tools clinicians can use, and models that hold up in production. I also publish <a href="https://orcid.org/0000-0002-9229-8574" target="_blank" style="text-decoration: underline; text-decoration-color: #d9d9d3; text-decoration-thickness: 1.5px; text-underline-offset: 3px;" style-hover="text-decoration-color:#1c1c1a">research</a> in psychiatric epidemiology and clinical NLP/ML with colleagues at Weill Cornell, Columbia, and UCLA.
         </p>
       </div>
       <aside style="flex: 0 1 300px; min-width: 240px;">
-        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 4px;">By the numbers</div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 4px;">By the numbers</div>
         <sc-for list="{{ impact }}" as="m" hint-placeholder-count="3">
           <div data-card="" style="opacity: 0; border-top: 1px solid rgba(0,0,0,0.08); padding: 20px 0; display: flex; align-items: baseline; gap: 16px;">
-            <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 46px; line-height: 0.9; letter-spacing: -0.03em; color: #1c1c1a; min-width: 76px;">{{ m.value }}</div>
-            <div style="flex: 1; font-size: 14px; line-height: 1.45; color: #57574f;">{{ m.label }}</div>
+            <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 41.5px; line-height: 0.9; letter-spacing: -0.03em; color: #1c1c1a; min-width: 76px;">{{ m.value }}</div>
+            <div style="flex: 1; font-size: 12.5px; line-height: 1.45; color: #57574f;">{{ m.label }}</div>
           </div>
         </sc-for>
       </aside>
@@ -96,8 +96,8 @@
     <!-- PAGE HEADER (per tab) -->
     <sc-if value="{{ pageTitle }}" hint-placeholder-val="{{ true }}">
     <section style="padding: 60px 0 40px; max-width: 720px;">
-      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(54px, 8vw, 88px); line-height: 1; letter-spacing: -0.03em; color: #1c1c1a;">{{ pageTitle }}</h1>
-      <p style="margin-top: 24px; font-size: 16.5px; line-height: 1.6; color: #8a8a80; max-width: 620px;">{{ pageDesc }}</p>
+      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(48.5px, 8vw, 79px); line-height: 1; letter-spacing: -0.03em; color: #1c1c1a;">{{ pageTitle }}</h1>
+      <p style="margin-top: 24px; font-size: 15px; line-height: 1.6; color: #8a8a80; max-width: 620px;">{{ pageDesc }}</p>
     </section>
     </sc-if>
 
@@ -105,7 +105,7 @@
     <sc-if value="{{ showExperience }}" hint-placeholder-val="{{ true }}">
     <section style="padding: 4px 0 8px;">
       <div>
-        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 16px;">Collaborators &amp; research networks</div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 16px;">Collaborators &amp; research networks</div>
         <div class="cg-collab-grid" style="display: grid; gap: 12px;">
           <sc-for list="{{ collaborators }}" as="col" hint-placeholder-count="3">
             <div data-card="" style="opacity: 0; display: flex; align-items: center; gap: 13px; padding: 12px 18px 12px 12px; border: 1px dashed rgba(0,0,0,0.16); border-radius: 14px; background: #f6f7f5;">
@@ -113,8 +113,8 @@
                 <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ col.logoId }}" src="{{ col.logoSrc }}" shape="rect" placeholder="Logo" hint-size="100%,100%"></x-import>
               </span>
               <div style="min-width: 0;">
-                <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 17px; line-height: 1.2; color: #1c1c1a;">{{ col.name }}</div>
-                <div style="font-size: 12.5px; color: #8a8a80; margin-top: 3px;">{{ col.role }}</div>
+                <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 15.5px; line-height: 1.2; color: #1c1c1a;">{{ col.name }}</div>
+                <div style="font-size: 11px; color: #8a8a80; margin-top: 3px;">{{ col.role }}</div>
               </div>
             </div>
           </sc-for>
@@ -122,20 +122,20 @@
       </div>
 
       <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(0,0,0,0.08);">
-        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 16px;">Experience</div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b0b0a6; margin-bottom: 16px;">Experience</div>
         <div class="cg-exp-grid" style="display: grid; gap: 22px;">
           <sc-for list="{{ experience }}" as="job" hint-placeholder-count="5">
             <div data-card="" style="opacity: 0; position: relative; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; background: #fff; box-shadow: 0 1px 1px rgba(17,17,14,0.03), 0 2px 4px rgba(17,17,14,0.04), 0 6px 16px rgba(17,17,14,0.05); padding: 17px 19px 20px;">
-              <div style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500;">
+              <div style="display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 500;">
                 <span style="color: #4faf52; font-weight: 600;">Experience</span>
                 <span style="color: #c4c4bc;">·</span>
                 <span style="color: #8a8a80;">{{ job.company }}</span>
-                <span style="margin-left: auto; font-family: 'Newsreader', serif; font-size: 15px; color: #d5d5cc;">{{ job.no }}</span>
+                <span style="margin-left: auto; font-family: 'Newsreader', serif; font-size: 13.5px; color: #d5d5cc;">{{ job.no }}</span>
               </div>
               <div style="display: flex; align-items: center; gap: 9px; margin-top: 15px;">
-                <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #b0b0a6;">{{ job.dates }}</span>
+                <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #b0b0a6;">{{ job.dates }}</span>
                 <sc-if value="{{ job.current }}" hint-placeholder-val="{{ true }}">
-                  <span style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2f7d34; background: #dff0df; padding: 3px 7px; border-radius: 6px;">Now</span>
+                  <span style="font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2f7d34; background: #dff0df; padding: 3px 7px; border-radius: 6px;">Now</span>
                 </sc-if>
               </div>
               <div style="display: flex; align-items: flex-start; gap: 12px; margin-top: 10px;">
@@ -143,8 +143,8 @@
                   <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ job.slotId }}" src="{{ job.logoSrc }}" shape="rect" placeholder="Logo" hint-size="100%,100%"></x-import>
                 </span>
                 <div style="min-width: 0; flex: 1;">
-                  <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 22px; line-height: 1.24; letter-spacing: -0.015em; color: #1c1c1a;">{{ job.title }}</h3>
-                  <div style="font-size: 14px; color: #8a8a80; margin-top: 6px;">{{ job.location }}</div>
+                  <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; line-height: 1.24; letter-spacing: -0.015em; color: #1c1c1a;">{{ job.title }}</h3>
+                  <div style="font-size: 12.5px; color: #8a8a80; margin-top: 6px;">{{ job.location }}</div>
                 </div>
               </div>
             </div>
@@ -160,7 +160,7 @@
         <div data-card="" style="opacity: 0; break-inside: avoid; margin-bottom: 22px;">
           <a href="{{ c.href }}" target="{{ c.target }}" style="display: block; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; background: {{ c.bg }}; overflow: hidden; box-shadow: 0 1px 1px rgba(17,17,14,0.03), 0 2px 4px rgba(17,17,14,0.04), 0 6px 16px rgba(17,17,14,0.05); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;" style-hover="transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.10);border-color:rgba(0,0,0,0.12)">
             <!-- header row -->
-            <div style="display: flex; align-items: center; gap: 7px; padding: 15px 17px 0; font-size: 13px; font-weight: 500;">
+            <div style="display: flex; align-items: center; gap: 7px; padding: 15px 17px 0; font-size: 11.5px; font-weight: 500;">
               <span style="color: {{ c.catColor }}; font-weight: 600;">{{ c.cat }}</span>
               <span style="color: #c4c4bc;">·</span>
               <span style="color: #8a8a80;">{{ c.item }}</span>
@@ -181,8 +181,8 @@
             <!-- big stat -->
             <sc-if value="{{ c.isStat }}" hint-placeholder-val="{{ true }}">
               <div style="padding: 18px 17px 20px;">
-                <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 52px; line-height: 1; letter-spacing: -0.02em; color: #22221f;">{{ c.statValue }}</div>
-                <div style="font-size: 14.5px; color: #6a6a62; margin-top: 10px; line-height: 1.5;">{{ c.statLabel }}</div>
+                <div style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 47px; line-height: 1; letter-spacing: -0.02em; color: #22221f;">{{ c.statValue }}</div>
+                <div style="font-size: 13px; color: #6a6a62; margin-top: 10px; line-height: 1.5;">{{ c.statLabel }}</div>
               </div>
             </sc-if>
 
@@ -197,23 +197,23 @@
                   </sc-if>
                   <div style="min-width: 0; flex: 1;">
                     <sc-if value="{{ c.label }}" hint-placeholder-val="{{ true }}">
-                      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: {{ c.labelColor }}; margin-bottom: 7px;">{{ c.label }}</div>
+                      <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: {{ c.labelColor }}; margin-bottom: 7px;">{{ c.label }}</div>
                     </sc-if>
                     <sc-if value="{{ c.title }}" hint-placeholder-val="{{ true }}">
-                      <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 20px; line-height: 1.28; letter-spacing: -0.01em; color: #1c1c1a;">{{ c.title }}</h3>
+                      <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.28; letter-spacing: -0.01em; color: #1c1c1a;">{{ c.title }}</h3>
                     </sc-if>
                     <sc-if value="{{ c.sub }}" hint-placeholder-val="{{ true }}">
-                      <div style="font-size: 14px; color: #8a8a80; margin-top: 5px;">{{ c.sub }}</div>
+                      <div style="font-size: 12.5px; color: #8a8a80; margin-top: 5px;">{{ c.sub }}</div>
                     </sc-if>
                   </div>
                 </div>
                 <sc-if value="{{ c.body }}" hint-placeholder-val="{{ true }}">
-                  <p style="font-size: 14.5px; color: #6a6a62; margin-top: 11px; line-height: 1.55;">{{ c.body }}</p>
+                  <p style="font-size: 13px; color: #6a6a62; margin-top: 11px; line-height: 1.55;">{{ c.body }}</p>
                 </sc-if>
                 <sc-if value="{{ c.hasChips }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px;">
                     <sc-for list="{{ c.chips }}" as="chip" hint-placeholder-count="6">
-                      <span onclick="{{ chip.onClick }}" title="{{ chip.tip }}" style="font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: {{ chip.fg }}; padding: 2px 6px; border-radius: 4px; background: {{ chip.bg }}; border: 1px solid {{ chip.bd }}; box-shadow: 0 1px 1.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04); cursor: {{ chip.cursor }}; text-decoration: {{ chip.deco }}; text-underline-offset: 2px;">{{ chip.label }}</span>
+                      <span onclick="{{ chip.onClick }}" title="{{ chip.tip }}" style="font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: {{ chip.fg }}; padding: 2px 6px; border-radius: 4px; background: {{ chip.bg }}; border: 1px solid {{ chip.bd }}; box-shadow: 0 1px 1.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04); cursor: {{ chip.cursor }}; text-decoration: {{ chip.deco }}; text-underline-offset: 2px;">{{ chip.label }}</span>
                     </sc-for>
                   </div>
                 </sc-if>
@@ -227,7 +227,7 @@
 
   </main>
   <footer style="text-align: center; padding: 24px 28px 36px; flex-shrink: 0;">
-    <div style="color: #9a9a90; font-size: 14.5px;">Built &amp; maintained by Rohith Thiruvalluru</div>
+    <div style="color: #9a9a90; font-size: 13px;">Built &amp; maintained by Rohith Thiruvalluru</div>
   </footer>
 </div>
 </x-dc>
